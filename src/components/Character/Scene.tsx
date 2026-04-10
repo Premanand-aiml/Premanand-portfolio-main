@@ -76,12 +76,12 @@ const Scene = () => {
       });
 
       let mouse = { x: 0, y: 0 },
-        interpolation = { x: 0.1, y: 0.2 };
+        interpolation = { x: 0.18, y: 0.28 };
 
       const onMouseMove = (event: MouseEvent) => {
         handleMouseMove(event, (x, y) => (mouse = { x, y }));
       };
-      let debounce: number | undefined;
+      let debounce: ReturnType<typeof setTimeout> | undefined;
       const onTouchStart = (event: TouchEvent) => {
         const element = event.target as HTMLElement;
         debounce = setTimeout(() => {

@@ -81,6 +81,36 @@
   margin: 0;
 }
 
+/* ── Work in Progress Status ── */
+.wip-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 2px;
+}
+
+.wip-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+  animation: wipBlink 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes wipBlink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px #4ade80; }
+  50%       { opacity: 0.35; box-shadow: 0 0 2px #4ade80; }
+}
+
+
 .carousel-category {
   font-weight: 200;
   color: #adacac;

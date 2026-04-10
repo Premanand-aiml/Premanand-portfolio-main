@@ -8,19 +8,20 @@ const projects = [
     title: "Pneumonia Detection CNN",
     category: "Computer Vision Research",
     tools: "Python, TensorFlow, Keras, OpenCV, Flask",
-    image: "/images/pneumonia.png",
+    image: "/images/pneumonia.jpeg",
   },
   {
     title: "Freelance AI/ML Developer",
     category: "Custom Machine Learning Systems",
     tools: "End-to-End Model Deployment, Client Collaboration",
-    image: "/images/placeholder.webp",
+    image: "/images/Freelance.jpeg",
+    wip: true,
   },
   {
     title: "Shape in Size Gym",
     category: "Website Development",
     tools: "Responsive Design, Web Development",
-    image: "/images/placeholder.webp",
+    image: "/images/gym.png",
   },
 ];
 
@@ -93,6 +94,12 @@ const Work = () => {
                       </div>
                       <div className="carousel-details">
                         <h4>{project.title}</h4>
+                        {project.wip && (
+                          <div className="wip-status">
+                            <span className="wip-dot"></span>
+                            In Development
+                          </div>
+                        )}
                         <p className="carousel-category">
                           {project.category}
                         </p>

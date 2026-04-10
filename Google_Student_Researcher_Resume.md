@@ -1,5 +1,5 @@
 # PREMANAND GAWALI
-Mumbai, Maharashtra, India | [Your Phone Number] | [Your Email] | [LinkedIn/GitHub]
+Mumbai, Maharashtra, India | [Your Phone Number] | [Your Email] | [Portfolio: premanand.vercel.app] | [LinkedIn/GitHub]
 
 ## SUMMARY
 Computer Science undergraduate and aspiring AI/ML researcher with hands-on experience in computer vision, deep learning, and end-to-end model deployment. Passionate about translating complex algorithmic challenges into scalable, real-world solutions. Eager to bring my strong academic foundation, relentless curiosity, and engineering mindset to the Google Student Researcher team to contribute to cutting-edge AI technologies.

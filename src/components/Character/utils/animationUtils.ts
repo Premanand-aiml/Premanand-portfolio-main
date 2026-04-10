@@ -19,7 +19,7 @@ const setAnimations = (gltf: GLTF) => {
       if (clip) {
         const action = mixer?.clipAction(clip);
         action!.play();
-        action!.timeScale = 1.2;
+        action!.timeScale = 1.4;
       } else {
         console.error(`Animation "${name}" not found`);
       }
@@ -29,7 +29,7 @@ const setAnimations = (gltf: GLTF) => {
     if (typingAction) {
       typingAction.enabled = true;
       typingAction.play();
-      typingAction.timeScale = 1.2;
+      typingAction.timeScale = 1.4;
     }
   }
   function startIntro() {
