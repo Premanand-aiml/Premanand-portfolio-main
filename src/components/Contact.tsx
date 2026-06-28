@@ -21,7 +21,7 @@ const Contact = () => {
               </a>
             </p>
             <h4>Education</h4>
-            <p>BE in Computer Science</p>
+            <p>BE in Computer Science | Mumbai University (WIET) | 7.0 CGPA</p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
@@ -32,6 +32,14 @@ const Contact = () => {
               className="contact-social"
             >
               Github <MdArrowOutward />
+            </a>
+            <a
+              href="https://linkedin.com/in/premanand-gawali"
+              target="_blank"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              LinkedIn <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">

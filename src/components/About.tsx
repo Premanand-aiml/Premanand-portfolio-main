@@ -6,7 +6,7 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Computer Science undergraduate and aspiring AI/ML researcher with hands-on experience in computer vision, deep learning, and end-to-end model deployment. Passionate about translating complex algorithmic challenges into scalable, real-world solutions. Eager to bring my strong academic foundation, relentless curiosity, and engineering mindset to the Google Student Researcher team to contribute to cutting-edge AI technologies. Fun fact: I share my exact birthday—March 26th—with Google co-founder Larry Page!
+          Computer Science graduate with expertise in full-stack development, AI/ML engineering, and scalable systems architecture. Proven ability to design, build, and deploy production-grade applications spanning computer vision, backend APIs, and interactive 3D web experiences. Published researcher in IRJMETS with a strong foundation in modern frameworks, deep learning, and cloud infrastructure — delivering real-world solutions from concept to deployment. Fun fact: I share my exact birthday—March 26th—with Google co-founder Larry Page!
         </p>
       </div>
     </div>

@@ -5,23 +5,33 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "Pneumonia Detection CNN",
-    category: "Computer Vision Research",
-    tools: "Python, TensorFlow, Keras, OpenCV, Flask",
+    title: "Pneumonia Detection & Inference System",
+    category: "AI/ML & Computer Vision",
+    tools: "Python, TensorFlow, Keras, OpenCV, Flask, Docker, Google Cloud Run",
     image: "/images/pneumonia.jpeg",
+    link: "https://pneumonia-api-xkttczeh4a-uc.a.run.app/",
   },
   {
-    title: "Freelance AI/ML Developer",
-    category: "Custom Machine Learning Systems",
-    tools: "End-to-End Model Deployment, Client Collaboration",
+    title: "ENT Clinic Portal",
+    category: "Full-Stack Web Development",
+    tools: "React, RESTful APIs, AI Chatbot (GPT), Netlify",
     image: "/images/Freelance.jpeg",
-    wip: true,
+    link: "https://genuine-zuccutto-bd1878.netlify.app/",
   },
   {
-    title: "Shape in Size Gym",
-    category: "Website Development",
-    tools: "Responsive Design, Web Development",
+    title: "Interactive 3D Portfolio",
+    category: "Advanced Web Engineering",
+    tools: "React, TypeScript, Three.js, React Three Fiber, GSAP, Vercel",
     image: "/images/gym.png",
+    link: "https://premanand.vercel.app",
+  },
+  {
+    title: "Shape N Size Gym Portal",
+    category: "Full-Stack Web Development",
+    tools: "Responsive Design, Performance Optimization, Netlify",
+    image: "/images/gym.png",
+    link: "https://shape-n-size-gym.netlify.app/",
+    wip: true,
   },
 ];
 

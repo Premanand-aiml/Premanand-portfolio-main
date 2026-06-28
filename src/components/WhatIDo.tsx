@@ -87,10 +87,10 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>COMPUTER VISION</h3>
-              <h4>Automated Image Analysis</h4>
+              <h3>AI & COMPUTER VISION</h3>
+              <h4>Intelligent Systems & Automation</h4>
               <p>
-                Building production-ready computer vision applications capable of complex image interpretation and analysis.
+                Building production-ready AI systems — from CNN-based medical diagnostics with 85%+ accuracy to custom chatbot integrations automating real-world workflows.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -98,8 +98,10 @@ const WhatIDo = () => {
                 <div className="what-tags">OpenCV</div>
                 <div className="what-tags">CNNs</div>
                 <div className="what-tags">Transfer Learning</div>
-                <div className="what-tags">GradCAM</div>
-                <div className="what-tags">Image Processing</div>
+                <div className="what-tags">TensorFlow</div>
+                <div className="what-tags">Flask</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">GCP</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -123,21 +125,21 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DEEP LEARNING</h3>
-              <h4>End-to-End AI Pipelines</h4>
+              <h3>FULL-STACK DEVELOPMENT</h3>
+              <h4>End-to-End Web & Cloud</h4>
               <p>
-                Designing, training, and deploying scalable machine learning models. Taking projects from data preprocessing to Flask-based production endpoints.
+                Engineering modern web applications with interactive 3D experiences, responsive design, and cloud-deployed backends. 95+ Lighthouse scores across projects.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Python</div>
-                <div className="what-tags">TensorFlow</div>
-                <div className="what-tags">Keras</div>
-                <div className="what-tags">Pandas</div>
-                <div className="what-tags">NumPy</div>
-                <div className="what-tags">DenseNet121</div>
-                <div className="what-tags">EfficientNet-B3</div>
-                <div className="what-tags">Flask</div>
+                <div className="what-tags">React</div>
+                <div className="what-tags">TypeScript</div>
+                <div className="what-tags">Three.js</div>
+                <div className="what-tags">Node.js</div>
+                <div className="what-tags">GSAP</div>
+                <div className="what-tags">SQL</div>
+                <div className="what-tags">Docker</div>
+                <div className="what-tags">Vercel</div>
               </div>
               <div className="what-arrow"></div>
             </div>

@@ -1,5 +1,6 @@
 import {
   FaGithub,
+  FaLinkedinIn,
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
@@ -61,8 +62,13 @@ const SocialIcons = () => {
             <FaGithub />
           </a>
         </span>
+        <span>
+          <a href="https://linkedin.com/in/premanand-gawali" target="_blank">
+            <FaLinkedinIn />
+          </a>
+        </span>
       </div>
-      <a className="resume-button" href="/Google_Student_Researcher_Resume.pdf" target="_blank" rel="noopener noreferrer">
+      <a className="resume-button" href="/Premanand_Gawali_Resume.pdf" target="_blank" rel="noopener noreferrer">
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />

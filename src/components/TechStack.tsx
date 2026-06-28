@@ -173,10 +173,11 @@ const TechStack = () => {
       <h2> My Techstack</h2>
       <div style={{ textAlign: "center", marginBottom: "2rem", padding: "0 20px", zIndex: 1, position: "relative" }}>
         <p style={{ fontSize: "1.2rem", color: "#ccc", lineHeight: "1.8" }}>
-          <strong>Languages:</strong> Python (Proficient); C/C++, JavaScript (Currently Learning) <br />
-          <strong>AI/ML:</strong> TensorFlow, Keras, OpenCV, NumPy, Pandas (Exploring PyTorch) <br />
-          <strong>Frameworks & Web:</strong> Flask, Node.js, React.js, RESTful APIs <br />
-          <strong>Tools & Practices:</strong> Git, Prompt Engineering, Model Deployment, Data Augmentation
+          <strong>Languages:</strong> Python (Proficient), JavaScript, TypeScript, C/C++, SQL <br />
+          <strong>AI/ML & CV:</strong> TensorFlow, Keras, OpenCV, NumPy, Pandas, Scikit-Learn, CNN Architecture, Data Augmentation <br />
+          <strong>Web & Frontend:</strong> React.js, React Three Fiber, Three.js, WebGL, HTML5, CSS3, GSAP Animation <br />
+          <strong>Backend & Cloud:</strong> Flask, Node.js, RESTful APIs, Google Cloud Run, Docker, Vercel, Netlify <br />
+          <strong>Databases & Tools:</strong> MySQL, PostgreSQL, Git/GitHub, LLM Integration, Chatbot Development
         </p>
       </div>
 
