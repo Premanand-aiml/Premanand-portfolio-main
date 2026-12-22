@@ -1,0 +1,264 @@
+.techstack {
+  width: 100%;
+  position: relative;
+  margin: auto;
+  padding: 100px 0 60px 0;
+  box-sizing: border-box;
+}
+
+.techstack-container {
+  width: var(--cWidth);
+  max-width: 1300px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.techstack-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.techstack-title {
+  font-size: 64px;
+  line-height: 1.1;
+  font-weight: 500;
+  margin: 0 0 16px 0;
+  letter-spacing: -1px;
+}
+
+.techstack-title span {
+  color: var(--accentColor);
+}
+
+.techstack-subtitle {
+  font-size: 18px;
+  color: #a1a1aa;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* Category Grid */
+.techstack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.techstack-card {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 28px 24px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.techstack-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accentColor), transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.techstack-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(94, 234, 212, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(94, 234, 212, 0.08);
+}
+
+.techstack-card:hover::before {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accentColor);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: #f4f4f5;
+  letter-spacing: -0.3px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.tech-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+}
+
+.tech-badge:hover {
+  background: rgba(94, 234, 212, 0.12);
+  border-color: rgba(94, 234, 212, 0.4);
+  color: var(--accentColor);
+}
+
+.tech-badge-primary {
+  background: rgba(94, 234, 212, 0.08);
+  border-color: rgba(94, 234, 212, 0.25);
+  color: var(--accentColor);
+}
+
+/* Physics Section */
+.physics-wrapper {
+  margin-top: 40px;
+  position: relative;
+  background: rgba(10, 14, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 30px 20px 20px 20px;
+  overflow: hidden;
+}
+
+.physics-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+
+.physics-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accentColor);
+  box-shadow: 0 0 10px var(--accentColor);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.physics-canvas-container {
+  width: 100%;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  touch-action: pan-y;
+}
+
+.tech-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1200px) {
+  .techstack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .techstack {
+    padding: 60px 0 40px 0;
+  }
+
+  .techstack-title {
+    font-size: 40px;
+  }
+
+  .techstack-subtitle {
+    font-size: 15px;
+  }
+
+  .techstack-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .techstack-card {
+    padding: 22px 18px;
+  }
+
+  .physics-canvas-container {
+    height: 340px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .techstack-header {
+    margin-bottom: 36px;
+  }
+
+  .techstack-title {
+    font-size: 32px;
+  }
+
+  .physics-header {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+    flex-wrap: wrap;
+  }
+
+  .physics-wrapper {
+    padding: 20px 12px 12px;
+  }
+
+  .physics-canvas-container {
+    height: 280px;
+  }
+}
+

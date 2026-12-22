@@ -8,19 +8,20 @@ const WhatIDo = () => {
     containerRef.current[index] = el;
   };
   useEffect(() => {
+    const handlers: Array<{ el: HTMLDivElement; fn: () => void }> = [];
     if (ScrollTrigger.isTouch) {
       containerRef.current.forEach((container) => {
         if (container) {
           container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+          const fn = () => handleClick(container);
+          container.addEventListener("click", fn);
+          handlers.push({ el: container, fn });
         }
       });
     }
     return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
+      handlers.forEach(({ el, fn }) => {
+        el.removeEventListener("click", fn);
       });
     };
   }, []);
@@ -87,21 +88,23 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>AI & COMPUTER VISION</h3>
-              <h4>Intelligent Systems & Automation</h4>
+              <h3>AGENTIC AI & RAG</h3>
+              <h4>LLM Agents & Orchestration</h4>
               <p>
-                Building production-ready AI systems — from CNN-based medical diagnostics with 85%+ accuracy to custom chatbot integrations automating real-world workflows.
+                Building live LLM agents, RAG components, and human-in-the-loop
+                workflows using LangChain, LangGraph, LlamaIndex, Pydantic
+                guardrails, tool calling, and vector stores.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Computer Vision</div>
-                <div className="what-tags">OpenCV</div>
-                <div className="what-tags">CNNs</div>
-                <div className="what-tags">Transfer Learning</div>
-                <div className="what-tags">TensorFlow</div>
-                <div className="what-tags">Flask</div>
-                <div className="what-tags">Docker</div>
-                <div className="what-tags">GCP</div>
+                <div className="what-tags">LangGraph</div>
+                <div className="what-tags">LangChain</div>
+                <div className="what-tags">LLMs & RAG</div>
+                <div className="what-tags">Tool Calling</div>
+                <div className="what-tags">Pydantic</div>
+                <div className="what-tags">Guardrails</div>
+                <div className="what-tags">Pinecone / FAISS</div>
+                <div className="what-tags">Ollama</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -125,21 +128,23 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>FULL-STACK DEVELOPMENT</h3>
-              <h4>End-to-End Web & Cloud</h4>
+              <h3>ML, CV & FULL-STACK</h3>
+              <h4>Deep Learning, APIs & Cloud</h4>
               <p>
-                Engineering modern web applications with interactive 3D experiences, responsive design, and cloud-deployed backends. 95+ Lighthouse scores across projects.
+                Fine-tuning PyTorch & TensorFlow models with Grad-CAM
+                explainability, containerized with Docker and deployed via
+                FastAPI, React, Next.js, GCP Cloud Run, and Render.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">React</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">GSAP</div>
-                <div className="what-tags">SQL</div>
+                <div className="what-tags">PyTorch</div>
+                <div className="what-tags">TensorFlow</div>
+                <div className="what-tags">DenseNet-121</div>
+                <div className="what-tags">Grad-CAM</div>
+                <div className="what-tags">FastAPI</div>
                 <div className="what-tags">Docker</div>
-                <div className="what-tags">Vercel</div>
+                <div className="what-tags">React / Next.js</div>
+                <div className="what-tags">Render / GCP</div>
               </div>
               <div className="what-arrow"></div>
             </div>

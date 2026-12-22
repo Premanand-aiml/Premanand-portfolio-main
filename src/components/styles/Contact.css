@@ -94,23 +94,24 @@ a.contact-social {
 @media only screen and (max-width: 900px) {
   .contact-flex {
     flex-direction: column;
-    gap: 40px;
+    gap: 28px;
   }
 
   .contact-flex p {
     margin-bottom: 0px;
+    overflow-wrap: anywhere;
   }
 
   .contact-flex h4 {
-    margin-top: 20px;
+    margin-top: 16px;
   }
 
   .contact-section {
-    margin-top: 50px;
-    padding-bottom: 50px;
+    margin-top: 40px;
+    padding-bottom: 84px;
   }
 
   .contact-container {
-    width: calc(100% - 25px);
+    width: calc(100% - 16px);
   }
 }

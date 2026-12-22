@@ -15,41 +15,60 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Freelance Web & AI Developer</h4>
-                <h5>Self-Employed</h5>
+                <h4>AI/ML Engineer Intern</h4>
+                <h5>QSpiders, Thane, Maharashtra</h5>
               </div>
-              <h3>2024 - PRESENT</h3>
+              <h3>2026</h3>
             </div>
             <p>
-              Designed and deployed 5+ client solutions spanning medical diagnostics, fitness tracking, and clinic management.
-              Built custom AI chatbot integrations and engineered responsive web applications achieving 95+ Lighthouse scores.
-              Managed complete project lifecycle from requirements analysis to cloud deployment.
+              Built and tested LLM, RAG, data preprocessing, and API integration
+              components in Python. Applied ML/DL workflows, model evaluation,
+              and clean-code practices across structured projects.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Published Researcher</h4>
+                <h4>Freelance Web & Software Developer</h4>
+                <h5>Independent</h5>
+              </div>
+              <h3>2025 - 2026</h3>
+            </div>
+            <p>
+              Designed and deployed custom websites, dashboards, and business
+              workflows for CT Solar, The People's Post, Shape N Size Gym, and
+              Dr. Sathe's ENT Clinic. Owned requirements, implementation, and
+              deployment, strengthening client communication.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
+                <h4>Published Research (Co-Author)</h4>
                 <h5>IRJMETS Journal</h5>
               </div>
-              <h3>2024</h3>
+              <h3>APR 2026</h3>
             </div>
             <p>
-              Published peer-reviewed research paper on "Pneumonia Detection using CNNs" in IRJMETS.
-              Detailed an iterative deep learning pipeline achieving 85%+ diagnostic accuracy on chest X-ray classification.
+              Co-authored "Deep Learning-Based Pneumonia Detection from Chest
+              X-Rays Using DenseNet-121" in IRJMETS (Apr 2026). Achieved 94.75%
+              sensitivity, 83.11% specificity, and 0.9235 AUC on 3,000 held-out
+              images from a 20,216-image dataset.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Bachelor of Engineering in CS</h4>
+                <h4>B.E. Computer Engineering</h4>
                 <h5>Mumbai University (WIET)</h5>
               </div>
               <h3>2026</h3>
             </div>
             <p>
-              Expected Graduation: June 2026 | 7.0 CGPA (First Class). Relevant Coursework: Machine Learning,
-              Computer Vision, Deep Learning, Data Structures & Algorithms, DBMS, OOP, Software Engineering.
+              Watumull Institute of Electronics Engineering & Computer
+              Technology, University of Mumbai. Semester 8 SGPI: 8.33/10.0.
+              Certifications: TNS India Foundation, MSME (AI & Data Science, AI
+              in Healthcare), IDEMI Mumbai (Jul 2026), Kaggle AI Agent Workshop.
             </p>
           </div>
         </div>

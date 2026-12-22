@@ -11,7 +11,7 @@ const Contact = () => {
             <h4>Phone</h4>
             <p>
               <a href="tel:+919260353570" data-cursor="disable">
-                +91-9260353570
+                +91 92603 53570
               </a>
             </p>
             <h4>Email</h4>
@@ -20,22 +20,29 @@ const Contact = () => {
                 premanandgawali@gmail.com
               </a>
             </p>
+            <h4>Location</h4>
+            <p>Ulhasnagar, Maharashtra (Mumbai Region)</p>
             <h4>Education</h4>
-            <p>BE in Computer Science | Mumbai University (WIET) | 7.0 CGPA</p>
+            <p>
+              B.E. Computer Engineering | Mumbai University (WIET) | Sem 8 SGPI:
+              8.33/10.0
+            </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
             <a
               href="https://github.com/Premanand-aiml"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
               Github <MdArrowOutward />
             </a>
             <a
-              href="https://linkedin.com/in/premanand-gawali"
+              href="https://www.linkedin.com/in/premanand-gawali-4a3401419"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >

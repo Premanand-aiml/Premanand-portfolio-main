@@ -10,6 +10,15 @@ import {
   CylinderCollider,
   RapierRigidBody,
 } from "@react-three/rapier";
+import {
+  TbBrain,
+  TbSparkles,
+  TbServer,
+  TbDatabase,
+  TbCode,
+  TbTool,
+} from "react-icons/tb";
+import "./styles/TechStack.css";
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
@@ -126,33 +135,132 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
   );
 }
 
+const skillCategories = [
+  {
+    title: "GenAI & Agentic AI",
+    icon: <TbBrain />,
+    desc: "LLM agents, tool calling, structured outputs, human-in-the-loop graphs, and local inference.",
+    skills: [
+      { name: "LLMs", primary: true },
+      { name: "RAG", primary: true },
+      { name: "LangGraph", primary: true },
+      { name: "LangChain", primary: true },
+      { name: "LlamaIndex", primary: false },
+      { name: "Prompt Engineering", primary: true },
+      { name: "Tool Calling", primary: true },
+      { name: "Pydantic", primary: true },
+      { name: "Guardrails", primary: false },
+      { name: "Evaluation", primary: false },
+      { name: "PEFT (LoRA/QLoRA)", primary: false },
+      { name: "Ollama / llama.cpp", primary: false },
+    ],
+  },
+  {
+    title: "ML & Deep Learning",
+    icon: <TbSparkles />,
+    desc: "Computer vision, medical imaging architectures, explainability, and rigorous evaluation.",
+    skills: [
+      { name: "PyTorch", primary: true },
+      { name: "TensorFlow", primary: true },
+      { name: "Keras", primary: false },
+      { name: "Scikit-learn", primary: true },
+      { name: "OpenCV", primary: false },
+      { name: "DenseNet-121", primary: true },
+      { name: "ResNet-50", primary: false },
+      { name: "Grad-CAM", primary: true },
+      { name: "Data Preprocessing", primary: false },
+      { name: "Model Evaluation", primary: false },
+    ],
+  },
+  {
+    title: "Backend, Cloud & Web",
+    icon: <TbServer />,
+    desc: "Containerized APIs, serverless cloud platforms, and responsive modern web frontends.",
+    skills: [
+      { name: "FastAPI", primary: true },
+      { name: "Flask", primary: false },
+      { name: "REST APIs", primary: true },
+      { name: "Docker", primary: true },
+      { name: "GCP (Cloud Run, Vertex AI)", primary: true },
+      { name: "Render", primary: true },
+      { name: "React", primary: true },
+      { name: "Next.js", primary: false },
+      { name: "Vite", primary: false },
+      { name: "Tailwind CSS", primary: false },
+    ],
+  },
+  {
+    title: "Vector Stores & Retrieval",
+    icon: <TbDatabase />,
+    desc: "Semantic indexing, dense vector embeddings, and low-latency document retrieval.",
+    skills: [
+      { name: "Pinecone", primary: true },
+      { name: "Milvus", primary: false },
+      { name: "FAISS", primary: true },
+      { name: "Embeddings", primary: true },
+      { name: "Document Indexing", primary: false },
+    ],
+  },
+  {
+    title: "Languages & Data",
+    icon: <TbCode />,
+    desc: "Core programming languages and tabular data manipulation for ML and full-stack apps.",
+    skills: [
+      { name: "Python", primary: true },
+      { name: "Pandas", primary: true },
+      { name: "NumPy", primary: true },
+      { name: "SQL", primary: true },
+      { name: "JavaScript", primary: false },
+      { name: "TypeScript", primary: true },
+      { name: "HTML/CSS", primary: false },
+    ],
+  },
+  {
+    title: "Tooling & Engineering",
+    icon: <TbTool />,
+    desc: "Version control, automated testing, interactive 3D web experiences, and documentation.",
+    skills: [
+      { name: "Git & GitHub", primary: true },
+      { name: "pytest", primary: true },
+      { name: "Jupyter Notebook", primary: false },
+      { name: "AI-Assisted Workflows", primary: false },
+      { name: "Technical Documentation", primary: false },
+      { name: "Three.js / R3F", primary: false },
+      { name: "GSAP", primary: false },
+    ],
+  },
+];
+
 const TechStack = () => {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
+      const el = document.getElementById("techstack");
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      setIsActive(rect.top < window.innerHeight && rect.bottom > 0);
     };
+
+    const clickCleanups: Array<() => void> = [];
     document.querySelectorAll(".header a").forEach((elem) => {
       const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
+      const onClick = () => {
+        const interval = setInterval(handleScroll, 10);
+        setTimeout(() => clearInterval(interval), 1000);
+      };
+      element.addEventListener("click", onClick);
+      clickCleanups.push(() => element.removeEventListener("click", onClick));
     });
-    window.addEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      clickCleanups.forEach((fn) => fn());
     };
   }, []);
+
   const materials = useMemo(() => {
     return textures.map(
       (texture) =>
@@ -169,57 +277,98 @@ const TechStack = () => {
   }, []);
 
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
-      <div style={{ textAlign: "center", marginBottom: "2rem", padding: "0 20px", zIndex: 1, position: "relative" }}>
-        <p style={{ fontSize: "1.2rem", color: "#ccc", lineHeight: "1.8" }}>
-          <strong>Languages:</strong> Python (Proficient), JavaScript, TypeScript, C/C++, SQL <br />
-          <strong>AI/ML & CV:</strong> TensorFlow, Keras, OpenCV, NumPy, Pandas, Scikit-Learn, CNN Architecture, Data Augmentation <br />
-          <strong>Web & Frontend:</strong> React.js, React Three Fiber, Three.js, WebGL, HTML5, CSS3, GSAP Animation <br />
-          <strong>Backend & Cloud:</strong> Flask, Node.js, RESTful APIs, Google Cloud Run, Docker, Vercel, Netlify <br />
-          <strong>Databases & Tools:</strong> MySQL, PostgreSQL, Git/GitHub, LLM Integration, Chatbot Development
-        </p>
-      </div>
+    <div className="techstack" id="techstack">
+      <div className="techstack-container">
+        <div className="techstack-header">
+          <h2 className="techstack-title">
+            My <span>Tech Stack</span>
+          </h2>
+          <p className="techstack-subtitle">
+            Python, PyTorch, Scikit-learn, LLMs, RAG, LangChain, LangGraph,
+            FastAPI, Docker, and cloud-deployed AI applications.
+          </p>
+        </div>
 
-      <Canvas
-        shadows
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false, powerPreference: "high-performance" }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-        frameloop={isActive ? "always" : "demand"}
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[props.materialIndex]}
-              isActive={isActive}
-            />
+        <div className="techstack-grid">
+          {skillCategories.map((cat, i) => (
+            <div className="techstack-card" key={i}>
+              <div className="card-top">
+                <div className="card-icon">{cat.icon}</div>
+                <h3 className="card-title">{cat.title}</h3>
+              </div>
+              <p className="card-desc">{cat.desc}</p>
+              <div className="card-badges">
+                {cat.skills.map((skill, j) => (
+                  <span
+                    key={j}
+                    className={`tech-badge ${
+                      skill.primary ? "tech-badge-primary" : ""
+                    }`}
+                  >
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
-        </Physics>
-        <Environment
-          files="/models/char_enviorment.hdr"
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
+        </div>
+
+        <div className="physics-wrapper">
+          <div className="physics-header">
+            <span className="physics-dot"></span>
+            <span>
+              Interactive 3D Physics Simulation &bull; Drag or Bump the Spheres
+            </span>
+          </div>
+          <div className="physics-canvas-container">
+            <Canvas
+              shadows
+              dpr={[1, 1.5]}
+              gl={{
+                alpha: true,
+                stencil: false,
+                depth: false,
+                antialias: false,
+                powerPreference: "high-performance",
+              }}
+              camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
+              onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
+              className="tech-canvas"
+              frameloop={isActive ? "always" : "demand"}
+            >
+              <ambientLight intensity={1} />
+              <spotLight
+                position={[20, 20, 25]}
+                penumbra={1}
+                angle={0.2}
+                color="white"
+                castShadow
+                shadow-mapSize={[512, 512]}
+              />
+              <directionalLight position={[0, 5, -4]} intensity={2} />
+              <Physics gravity={[0, 0, 0]}>
+                <Pointer isActive={isActive} />
+                {spheres.map((props, i) => (
+                  <SphereGeo
+                    key={i}
+                    {...props}
+                    material={materials[props.materialIndex]}
+                    isActive={isActive}
+                  />
+                ))}
+              </Physics>
+              <Environment
+                files="/models/char_enviorment.hdr"
+                environmentIntensity={0.5}
+                environmentRotation={[0, 4, 2]}
+              />
+              <EffectComposer enableNormalPass={false}>
+                <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
+              </EffectComposer>
+            </Canvas>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

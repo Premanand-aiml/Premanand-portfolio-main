@@ -14,6 +14,7 @@ const Navbar = () => {
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 1.7,
+      smoothTouch: 0,
       speed: 1.7,
       effects: true,
       autoResize: true,
@@ -56,6 +57,11 @@ const Navbar = () => {
           <li>
             <a data-href="#about" href="#about">
               <HoverLinks text="ABOUT" />
+            </a>
+          </li>
+          <li>
+            <a data-href="#techstack" href="#techstack">
+              <HoverLinks text="TECH STACK" />
             </a>
           </li>
           <li>

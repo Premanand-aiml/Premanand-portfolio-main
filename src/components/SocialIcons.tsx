@@ -1,7 +1,4 @@
-import {
-  FaGithub,
-  FaLinkedinIn,
-} from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
 import { useEffect } from "react";
@@ -10,6 +7,8 @@ import HoverLinks from "./HoverLinks";
 const SocialIcons = () => {
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
+    const cleanups: Array<() => void> = [];
+    const rafIds: number[] = [];
 
     social.querySelectorAll("span").forEach((item) => {
       const elem = item as HTMLElement;
@@ -28,47 +27,65 @@ const SocialIcons = () => {
         link.style.setProperty("--siLeft", `${currentX}px`);
         link.style.setProperty("--siTop", `${currentY}px`);
 
-        requestAnimationFrame(updatePosition);
+        const id = requestAnimationFrame(updatePosition);
+        rafIds.push(id);
       };
 
       const onMouseMove = (e: MouseEvent) => {
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const r = elem.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
 
         if (x < 40 && x > 10 && y < 40 && y > 5) {
           mouseX = x;
           mouseY = y;
         } else {
-          mouseX = rect.width / 2;
-          mouseY = rect.height / 2;
+          mouseX = r.width / 2;
+          mouseY = r.height / 2;
         }
       };
 
       document.addEventListener("mousemove", onMouseMove);
-
+      cleanups.push(() => document.removeEventListener("mousemove", onMouseMove));
       updatePosition();
-
-      return () => {
-        elem.removeEventListener("mousemove", onMouseMove);
-      };
     });
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+      rafIds.forEach((id) => cancelAnimationFrame(id));
+    };
   }, []);
 
   return (
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/Premanand-aiml" target="_blank">
+          <a
+            href="https://github.com/Premanand-aiml"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://linkedin.com/in/premanand-gawali" target="_blank">
+          <a
+            href="https://www.linkedin.com/in/premanand-gawali-4a3401419"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
             <FaLinkedinIn />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="/Premanand_Gawali_Resume.pdf" target="_blank" rel="noopener noreferrer">
+      <a
+        className="resume-button"
+        href="/Premanand_Gawali_Resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />
